@@ -1,0 +1,40 @@
+providers:
+  - id: openai
+    name: OpenAI
+    type: openai
+    baseUrl: https://api.openai.com/v1
+    apiKey: sk-mock-openai-key
+    models:
+      - gpt-4
+      - gpt-4-turbo
+      - gpt-3.5-turbo
+    enabled: true
+    timeout: 30000
+
+  - id: anthropic
+    name: Anthropic
+    type: anthropic
+    baseUrl: https://api.anthropic.com/v1
+    apiKey: sk-ant-mock-key
+    models:
+      - claude-3-opus
+      - claude-3-sonnet
+      - claude-3-haiku
+    enabled: true
+    timeout: 30000
+
+  - id: local
+    name: 本地模型
+    type: local
+    baseUrl: http://localhost:8080/v1
+    models:
+      - qwen-7b
+      - llama-3-8b
+      - mistral-7b
+    enabled: true
+    timeout: 60000
+
+settings:
+  defaultModel: gpt-4
+  streamEnabled: true
+  fallbackEnabled: true
